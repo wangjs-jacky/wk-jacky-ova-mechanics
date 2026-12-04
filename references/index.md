@@ -1,13 +1,13 @@
 # 本书权威记忆与规则索引
 
-本文件登记《从打卡照到 90s OVA 机能宇宙》书内可复用的方法规则与调研记录。
+本文件登记《Midjourney Niji 8 风格探索》书内可复用的方法规则与调研记录。
 
 ```kb-index
 {
   "protocolVersion": 1,
   "bookId": "book.jacky-ova-mechanics",
-  "title": "从打卡照到 90s OVA 机能宇宙",
-  "version": "v1.0",
+  "title": "Midjourney Niji 8 风格探索",
+  "version": "v1.1",
   "bookTypes": ["visual-creation", "personal-ip", "methodology"],
   "groups": [
     {
@@ -24,6 +24,13 @@
     }
   ],
   "entries": [
+    {
+      "id": "rule.niji8-bblabu-transport",
+      "path": "rules/niji8-bblabu-transport.md",
+      "groupIds": ["group.rules"],
+      "summary": "调用 mj2-midjourney + --niji 8 时优先直连域、HTTP/1.1 与 response_format=url，并发 ≤ 3，超时断开最多单次定向重试且不轮询。",
+      "readWhen": ["批量调用 Niji 8 接口出现 524、HTTP/2 断帧或 curl 52 超时中断时"]
+    },
     {
       "id": "rule.tension-30-70",
       "path": "rules/tension-30-70.md",

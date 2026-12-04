@@ -1,9 +1,12 @@
 {
   "manifestVersion": 1,
-  "engineVersion": "0.1.0",
+  "engineVersion": "0.3.0",
   "template": "source/book.html",
   "engineStyles": [
     "source/engine/base.css"
+  ],
+  "devStyles": [
+    "source/engine/workbench.css"
   ],
   "bookStyles": [
     "source/book.css"
@@ -11,9 +14,13 @@
   "engineScripts": [
     "source/engine/runtime.js"
   ],
+  "devScripts": [
+    "source/engine/workbench.js"
+  ],
   "engineTools": [
     "source/engine/records.mjs",
     "source/engine/snapshot.mjs",
+    "source/engine/build.mjs",
     "rebuild.mjs"
   ],
   "bookScripts": [
@@ -24,6 +31,12 @@
     "data/kb-registry.js"
   ],
   "assets": [
+    { "id": "niji8-packing", "path": "assets/niji8-packing.jpg" },
+    { "id": "niji8-comic", "path": "assets/niji8-comic.jpg" },
+    { "id": "douyin-turntable", "path": "assets/douyin-turntable.jpg" },
+    { "id": "douyin-boots", "path": "assets/douyin-boots.jpg" },
+    { "id": "douyin-paint", "path": "assets/douyin-paint.jpg" },
+    { "id": "douyin-umbrella", "path": "assets/douyin-umbrella.jpg" },
     { "id": "real-photo", "path": "assets/real-photo.jpg" },
     { "id": "ip-stand", "path": "assets/ip-stand.png" },
     { "id": "ip-pack", "path": "assets/ip-pack.png" },
@@ -42,6 +55,12 @@
     { "id": "pit-hair-v1", "path": "assets/pit-hair-v1.jpg" }
   ],
   "figures": [
+    { "targetKey": "fig.niji8-packing", "inputs": ["assets/niji8-packing.jpg"] },
+    { "targetKey": "fig.niji8-comic", "inputs": ["assets/niji8-comic.jpg"] },
+    { "targetKey": "fig.douyin-turntable", "inputs": ["assets/douyin-turntable.jpg"] },
+    { "targetKey": "fig.douyin-boots", "inputs": ["assets/douyin-boots.jpg"] },
+    { "targetKey": "fig.douyin-paint", "inputs": ["assets/douyin-paint.jpg"] },
+    { "targetKey": "fig.douyin-umbrella", "inputs": ["assets/douyin-umbrella.jpg"] },
     { "targetKey": "fig.real-photo", "inputs": ["assets/real-photo.jpg"] },
     { "targetKey": "fig.hero-summit", "inputs": ["assets/hero-summit.jpg"] },
     { "targetKey": "fig.hero-keyboard", "inputs": ["assets/hero-keyboard.jpg"] },
@@ -57,5 +76,6 @@
     { "targetKey": "fig.exp-vending", "inputs": ["assets/exp-vending.jpg"] }
   ],
   "referencesIndex": "references/index.md",
-  "output": "index.html"
+  "output": "index.html",
+  "publishOutput": "dist/index.html"
 }

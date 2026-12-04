@@ -117,7 +117,7 @@
     if (window.WK) {
       window.WK.registerWidget({
         id: 'widget.prompt-lab',
-        pageId: 'page.lab',
+        pageId: 'page.ch7',
         stateVersion: 1,
         getState: function () { return Object.assign({}, state); },
         restoreState: function (payload) {
@@ -197,20 +197,15 @@
       var stage = figEl.querySelector('.bk-fig-stage, .bk-spec-media');
       if (stage) {
         stage.addEventListener('click', function (e) {
+          if (document.body.classList.contains('wk-wb-annotating')) return;
           if (e.target.closest('.bk-fig-btn')) return;
-          if (window.WK) window.WK.openFigure(key, false);
+          if (window.WK) window.WK.openFigure(key);
         });
       }
       if (zoomBtn) {
         zoomBtn.addEventListener('click', function (e) {
           e.stopPropagation();
-          if (window.WK) window.WK.openFigure(key, false);
-        });
-      }
-      if (pinBtn) {
-        pinBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          if (window.WK) window.WK.openFigure(key, true);
+          if (window.WK) window.WK.openFigure(key);
         });
       }
     });
