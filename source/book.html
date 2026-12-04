@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>从打卡照到 90s OVA 机能宇宙｜Web Knowledge 知识书</title>
+<!-- WK_STYLES_SLOT -->
+</head>
+<body>
+<div class="wk-shell" id="wkShell">
+  <!-- 移动端顶栏 -->
+  <header class="wk-mobile-bar">
+    <button type="button" class="wk-icon-btn" id="wkMenuBtn" aria-label="打开目录">☰</button>
+    <span class="wk-mobile-title" id="wkMobileTitle">90s OVA 机能宇宙</span>
+    <div class="wk-mobile-actions">
+      <button type="button" class="wk-icon-btn" id="wkMobileThemeBtn" aria-label="切换浅暗主题">◐</button>
+      <button type="button" class="wk-icon-btn" id="wkMobileNotesBtn" aria-label="打开批注工作台">✎<span class="wk-badge" id="wkMobileBadge">0</span></button>
+    </div>
+  </header>
+
+  <div class="wk-backdrop" id="wkBackdrop"></div>
+
+  <!-- 左侧知识书目录与工作台导航 -->
+  <aside class="wk-sidebar" id="wkSidebar" aria-label="知识书目录">
+    <div class="wk-brand">
+      <div class="wk-brand-kicker">WEB KNOWLEDGE · v1.0</div>
+      <div class="wk-brand-title">从打卡照到 90s OVA<br/>机能宇宙创作手记</div>
+      <div class="wk-brand-sub">独立离线知识书 · 个人 IP 视觉方法论</div>
+    </div>
+
+    <div class="wk-search-wrap">
+      <input type="search" id="wkSearchInput" class="wk-search-input" placeholder="搜索讲次、概念、画师、规则… (/)" aria-label="全局搜索" autocomplete="off" />
+      <div class="wk-search-results" id="wkSearchResults" hidden></div>
+    </div>
+
+    <div class="wk-progress-wrap">
+      <div class="wk-progress-meta">
+        <span>阅读进度</span>
+        <span id="wkProgressText">1 / 8</span>
+      </div>
+      <div class="wk-progress-track"><div class="wk-progress-bar" id="wkProgressBar"></div></div>
+    </div>
+
+    <nav class="wk-toc" id="wkToc" aria-label="章节列表"></nav>
+
+    <div class="wk-sidebar-foot">
+      <button type="button" class="wk-tool-btn" id="wkThemeBtn" title="切换浅色 / 暗色主题">
+        <span id="wkThemeIcon">◐</span><span id="wkThemeLabel">暗色画板</span>
+      </button>
+      <button type="button" class="wk-tool-btn wk-tool-accent" id="wkOpenNotesBtn" title="打开划词与图上批注工作台">
+        <span>✎ 批注台</span><span class="wk-badge" id="wkNotesBadge">0</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 主阅读区 -->
+  <div class="wk-main-wrap">
+    <div class="wk-topbar">
+      <div class="wk-crumb" id="wkCrumb">导读</div>
+      <div class="wk-top-actions">
+        <button type="button" class="wk-pill-btn" id="wkAnnotatePageBtn">＋ 批注本讲</button>
+        <button type="button" class="wk-pill-btn" id="wkBackupBtn">⇅ 备份 / 导入</button>
+      </div>
+    </div>
+
+    <main class="wk-reader" id="wkReader" tabindex="-1">
+      <div class="wk-pages-host" id="wkPagesHost"></div>
+      <nav class="wk-pager" id="wkPager" aria-label="上下讲切换"></nav>
+    </main>
+  </div>
+</div>
+
+<!-- 划词浮动按钮 -->
+<div class="wk-sel-pop" id="wkSelPop" hidden>
+  <button type="button" id="wkSelAnnotateBtn">✎ 划词批注</button>
+</div>
+
+<!-- 术语浮动解释卡 -->
+<div class="wk-glossary-pop" id="wkGlossaryPop" role="dialog" aria-label="概念解释" hidden>
+  <div class="wk-glossary-head">
+    <strong id="wkGlossaryTerm"></strong>
+    <button type="button" id="wkGlossaryClose" aria-label="关闭解释">×</button>
+  </div>
+  <p id="wkGlossaryDef"></p>
+</div>
+
+<!-- 右侧批注与反馈工作台抽屉 -->
+<aside class="wk-drawer" id="wkNotesDrawer" aria-label="批注与反馈工作台" hidden>
+  <div class="wk-drawer-head">
+    <div>
+      <h3>批注与修订工作台</h3>
+      <p class="wk-drawer-sub" id="wkDrawerMeta">离线保存在当前浏览器 · 精确 SHA-256 修订跟踪</p>
+    </div>
+    <button type="button" class="wk-icon-btn" id="wkCloseNotesBtn" aria-label="关闭工作台">×</button>
+  </div>
+
+  <div class="wk-drawer-body">
+    <form class="wk-note-form" id="wkNoteForm" hidden>
+      <div class="wk-form-target" id="wkFormTarget"></div>
+      <div class="wk-form-row">
+        <label for="wkNoteType">反馈类型</label>
+        <select id="wkNoteType">
+          <option value="想扩写/深挖">想扩写 / 深挖</option>
+          <option value="风格/画面调整">风格 / 画面调整</option>
+          <option value="没听懂/补例子">没听懂 / 补例子</option>
+          <option value="沉淀为书内规则">沉淀为书内规则</option>
+          <option value="个人想法记录">个人想法记录</option>
+        </select>
+      </div>
+      <div class="wk-form-row">
+        <label for="wkNoteText">批注内容</label>
+        <textarea id="wkNoteText" rows="4" placeholder="写下你的想法、修改意见、或想在下一版补充的案例…"></textarea>
+      </div>
+      <label class="wk-check-row">
+        <input type="checkbox" id="wkPromoteMemory" />
+        <span>希望下一轮迭代时将此条沉淀进本书 <code>references/</code> 规则记忆</span>
+      </label>
+      <div class="wk-form-actions">
+        <button type="button" class="wk-pill-btn" id="wkCancelNoteBtn">取消</button>
+        <button type="submit" class="wk-pill-btn wk-btn-solid">保存批注</button>
+      </div>
+    </form>
+
+    <div class="wk-drawer-toolbar">
+      <button type="button" class="wk-pill-btn wk-btn-solid" id="wkExportFeedbackBtn">复制 AI 修订反馈包</button>
+      <button type="button" class="wk-pill-btn" id="wkDownloadFeedbackBtn">下载反馈 JSON</button>
+    </div>
+    <div class="wk-toast" id="wkDrawerToast" hidden></div>
+
+    <div class="wk-notes-list" id="wkNotesList"></div>
+  </div>
+</aside>
+
+<!-- 备份与导入弹窗 -->
+<div class="wk-modal" id="wkBackupModal" role="dialog" aria-modal="true" aria-label="备份与导入" hidden>
+  <div class="wk-modal-card">
+    <div class="wk-drawer-head">
+      <div>
+        <h3>知识书状态备份与恢复</h3>
+        <p class="wk-drawer-sub">跨浏览器或移动 HTML 路径时，用 JSON 备份无损迁移批注与阅读进度</p>
+      </div>
+      <button type="button" class="wk-icon-btn" id="wkCloseBackupBtn" aria-label="关闭弹窗">×</button>
+    </div>
+    <div class="wk-modal-body">
+      <div class="wk-backup-actions">
+        <button type="button" class="wk-pill-btn wk-btn-solid" id="wkDownloadBackupBtn">⬇ 导出完整 JSON 备份</button>
+        <label class="wk-pill-btn" style="cursor:pointer;">
+          ⬆ 导入 JSON 备份（合并）
+          <input type="file" id="wkImportBackupInput" accept="application/json,.json" hidden />
+        </label>
+      </div>
+      <div class="wk-toast" id="wkBackupStatus" hidden></div>
+    </div>
+  </div>
+</div>
+
+<!-- 高清灯箱 & 图上点选批注器 -->
+<div class="wk-lightbox" id="wkLightbox" role="dialog" aria-modal="true" aria-label="图片放大与图上批注" hidden>
+  <div class="wk-lb-bar">
+    <div class="wk-lb-title" id="wkLbTitle"></div>
+    <div class="wk-lb-controls">
+      <button type="button" class="wk-lb-btn" id="wkLbPinModeBtn">📍 开启图上点选批注</button>
+      <button type="button" class="wk-lb-btn" id="wkLbCloseBtn" aria-label="关闭预览">× 关闭</button>
+    </div>
+  </div>
+  <div class="wk-lb-stage">
+    <div class="wk-lb-canvas" id="wkLbCanvas">
+      <img id="wkLbImg" src="" alt="" />
+      <div class="wk-lb-pins" id="wkLbPins"></div>
+    </div>
+  </div>
+  <div class="wk-lb-hint" id="wkLbHint">点击「开启图上点选批注」后，可直接在图上任意位置点选并留下修改意见（自动记录归一化坐标与图形版本）。</div>
+</div>
+
+<!-- KB_DATA_START -->
+<!-- KB_DATA_END -->
+</body>
+</html>

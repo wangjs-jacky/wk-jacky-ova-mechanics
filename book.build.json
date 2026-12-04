@@ -1,0 +1,61 @@
+{
+  "manifestVersion": 1,
+  "engineVersion": "0.1.0",
+  "template": "source/book.html",
+  "engineStyles": [
+    "source/engine/base.css"
+  ],
+  "bookStyles": [
+    "source/book.css"
+  ],
+  "engineScripts": [
+    "source/engine/runtime.js"
+  ],
+  "engineTools": [
+    "source/engine/records.mjs",
+    "source/engine/snapshot.mjs",
+    "rebuild.mjs"
+  ],
+  "bookScripts": [
+    "source/book.js"
+  ],
+  "dataScripts": [
+    "data/content.js",
+    "data/kb-registry.js"
+  ],
+  "assets": [
+    { "id": "real-photo", "path": "assets/real-photo.jpg" },
+    { "id": "ip-stand", "path": "assets/ip-stand.png" },
+    { "id": "ip-pack", "path": "assets/ip-pack.png" },
+    { "id": "ip-code", "path": "assets/ip-code.png" },
+    { "id": "exp-espresso", "path": "assets/exp-espresso.jpg" },
+    { "id": "exp-camera", "path": "assets/exp-camera.jpg" },
+    { "id": "exp-weather", "path": "assets/exp-weather.jpg" },
+    { "id": "exp-vending", "path": "assets/exp-vending.jpg" },
+    { "id": "hero-summit", "path": "assets/hero-summit.jpg" },
+    { "id": "hero-keyboard", "path": "assets/hero-keyboard.jpg" },
+    { "id": "hero-headphones", "path": "assets/hero-headphones.jpg" },
+    { "id": "hero-coffee", "path": "assets/hero-coffee.jpg" },
+    { "id": "hero-camera", "path": "assets/hero-camera.jpg" },
+    { "id": "hero-console", "path": "assets/hero-console.jpg" },
+    { "id": "pit-hp-v1", "path": "assets/pit-hp-v1.jpg" },
+    { "id": "pit-hair-v1", "path": "assets/pit-hair-v1.jpg" }
+  ],
+  "figures": [
+    { "targetKey": "fig.real-photo", "inputs": ["assets/real-photo.jpg"] },
+    { "targetKey": "fig.hero-summit", "inputs": ["assets/hero-summit.jpg"] },
+    { "targetKey": "fig.hero-keyboard", "inputs": ["assets/hero-keyboard.jpg"] },
+    { "targetKey": "fig.hero-headphones", "inputs": ["assets/hero-headphones.jpg"] },
+    { "targetKey": "fig.hero-coffee", "inputs": ["assets/hero-coffee.jpg"] },
+    { "targetKey": "fig.hero-camera", "inputs": ["assets/hero-camera.jpg"] },
+    { "targetKey": "fig.hero-console", "inputs": ["assets/hero-console.jpg"] },
+    { "targetKey": "fig.pit-hp-v1", "inputs": ["assets/pit-hp-v1.jpg"] },
+    { "targetKey": "fig.pit-hair-v1", "inputs": ["assets/pit-hair-v1.jpg"] },
+    { "targetKey": "fig.exp-espresso", "inputs": ["assets/exp-espresso.jpg"] },
+    { "targetKey": "fig.exp-camera", "inputs": ["assets/exp-camera.jpg"] },
+    { "targetKey": "fig.exp-weather", "inputs": ["assets/exp-weather.jpg"] },
+    { "targetKey": "fig.exp-vending", "inputs": ["assets/exp-vending.jpg"] }
+  ],
+  "referencesIndex": "references/index.md",
+  "output": "index.html"
+}
